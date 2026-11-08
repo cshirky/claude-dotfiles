@@ -44,3 +44,14 @@ no:   skill /project-review writing NOTES/code-review-2026-11-03.md
   lines) in the same change.
 - Follow the existing separator style of the thing being matched (`-` vs
   `_`) unless a tool forbids it, and say so if one does.
+
+## Every project has a synced NOTES/ folder
+
+Each project repo has a `NOTES/` folder at its root for notes, reviews and
+reports, such as `/project-review` output. Keep it committed and pushed like
+the code, never left untracked or gitignored.
+
+- If a project has no `NOTES/`, create it, with a `.gitkeep` so git tracks it
+  while it's empty.
+- When committing or pushing, include new or changed files under `NOTES/`
+  rather than leaving them as untracked leftovers.
