@@ -21,6 +21,14 @@ machine.
   patterns) across code, data, HTML, CSS and Markdown, written to
   `NOTES/project-review-YYYY-MM-DD.md` in the project. Report only. `scan.py`
   does the mechanical pass; Claude verifies and adds the judgment calls.
+- `skills/supervisor/` — the `/supervisor` skill: trues up which projects
+  are on which machine and converges folder names (folder = GitHub repo name,
+  same relative path everywhere). Each machine writes `supervisor/<host>.json`
+  here, committed and pushed so the others can compare; reports go to
+  `NOTES/supervisor-YYYY-MM-DD-<host>.md`. Renames go through
+  `supervisor.py rename` so `~/.claude/projects` history moves too. Needs
+  `gh` (authenticated). Note: this repo is public, so the manifests expose
+  project names (private repos included), hostnames and folder layout.
 - `statusline.sh` — status line showing the current directory and git branch.
   Needs `python3`.
 
