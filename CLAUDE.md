@@ -51,7 +51,14 @@ Each project repo has a `NOTES/` folder at its root for notes, reviews and
 reports, such as `/project-review` output. Keep it committed and pushed like
 the code, never left untracked or gitignored.
 
-- If a project has no `NOTES/`, create it, with a `.gitkeep` so git tracks it
-  while it's empty.
+- If a local repo has no `NOTES/`, create it (with a `.gitkeep` so git
+  tracks it while it's empty) as soon as you notice, e.g. right after a
+  clone or pull, without asking. Mention it in the summary.
 - When committing or pushing, include new or changed files under `NOTES/`
   rather than leaving them as untracked leftovers.
+
+## `pull` in an empty folder means clone
+
+If I say `pull` (or similar) in an empty folder that isn't a git repo, clone
+`cshirky/<folder-name>` from GitHub into that folder (`gh repo clone
+cshirky/<name> .`). Don't ask first. If no such repo exists, say so and ask.
