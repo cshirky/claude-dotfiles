@@ -11,7 +11,7 @@ Subcommands:
                                  stores each precis in the cache.
   report [--owner O] [--html P] [--markdown]
                                  Write the HTML report (default
-                                 ~/claude_projects/gh-review.html) and print
+                                 ~/ai_projects/gh-review.html) and print
                                  its file:// URL; --markdown also prints the
                                  table to stdout.
 
@@ -32,7 +32,7 @@ DEFAULT_OWNER = "cshirky"
 LIST_FIELDS = ("name,description,pushedAt,updatedAt,homepageUrl,isPrivate,"
                "isFork,isArchived,isEmpty,defaultBranchRef,url")
 README_CHARS = 1500
-DEFAULT_HTML = os.path.expanduser("~/claude_projects/gh-review.html")
+DEFAULT_HTML = os.path.expanduser("~/ai_projects/gh-review.html")
 HTML_TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                              "report_template.html")
 

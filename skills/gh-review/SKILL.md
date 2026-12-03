@@ -61,7 +61,7 @@ A stored precis is kept until the repo's README or description changes.
 python3 ~/.claude/skills/gh-review/gh-review.py report
 ```
 
-This writes a self-contained HTML page to `~/claude_projects/gh-review.html`
+This writes a self-contained HTML page to `~/ai_projects/gh-review.html`
 (override with `--html <path>`) and prints its `file://` URL. The page lists
 every repo, newest change first: repo (linked, tagged private/fork/archived),
 precis, serving options (live URLs are links), and last change (date plus
