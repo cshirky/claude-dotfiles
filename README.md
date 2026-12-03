@@ -21,57 +21,60 @@ machine.
   patterns) across code, data, HTML, CSS and Markdown, written to
   `NOTES/project-review-YYYY-MM-DD.md` in the project. Report only. `scan.py`
   does the mechanical pass; Claude verifies and adds the judgment calls.
-- `skills/supervisor/` — the `/supervisor` skill: trues up which projects
-  are on which machine and converges folder names (folder = GitHub repo name,
-  same relative path everywhere). Each machine writes `supervisor/<host>.json`
-  here, committed and pushed so the others can compare; reports go to
-  `NOTES/supervisor-YYYY-MM-DD-<host>.md`. Renames go through
-  `supervisor.py rename` so `~/.claude/projects` history moves too. Needs
-  `gh` (authenticated). Note: this repo is public, so the manifests expose
-  project names (private repos included), hostnames and folder layout.
 - `statusline.sh` — status line showing the current directory and git branch.
   Needs `python3`.
 
 ## Setup on a new machine
 
 ```
-git clone https://github.com/cshirky/claude-dotfiles.git ~/claude_projects/claude-dotfiles
-mkdir -p ~/.claude
-ln -s ~/claude_projects/claude-dotfiles/skills ~/.claude/skills
-ln -s ~/claude_projects/claude-dotfiles/CLAUDE.md ~/.claude/CLAUDE.md
+git clone https://github.com/cshirky/claude-dotfiles.git ~/ai_projects/claude-dotfiles
+mkdir -p ~/.claude/skills
+for s in ~/ai_projects/claude-dotfiles/skills/*/; do
+  ln -sfn "${s%/}" ~/.claude/skills/$(basename "$s")
+done
+ln -sfn ~/ai_projects/claude-dotfiles/CLAUDE.md ~/.claude/CLAUDE.md
 ```
+
+Each skill is linked into `~/.claude/skills/` on its own, rather than replacing
+that folder with one symlink: Claude Code keeps its own synced skills in
+`~/.claude/skills/synced/`, and a whole-folder link would pull those into this
+(public) repo.
 
 Then point the status line at the script in `~/.claude/settings.json`. This
 step is easy to miss: `settings.json` isn't symlinked, so nothing in this repo
 sets it, and without it the status line simply doesn't appear.
 
 ```json
-"statusLine": { "type": "command", "command": "~/claude_projects/claude-dotfiles/statusline.sh" }
+"statusLine": { "type": "command", "command": "~/ai_projects/claude-dotfiles/statusline.sh" }
 ```
 
-If `~/.claude/skills` already exists and isn't a symlink, move its contents
-into `~/claude_projects/claude-dotfiles/skills/` first, then create the symlink.
+Restart Claude Code afterwards so it picks up the skills and status line.
 
 **Clone to the path these instructions expect.** Every path above hardcodes
-`~/claude_projects/claude-dotfiles` — both symlinks and the `statusLine` command. If the repo
-lives somewhere else, fix all three rather than one: point the symlinks with
-`ln -sfn <repo>/skills ~/.claude/skills` and use the real path in
-`settings.json`.
+`~/ai_projects/claude-dotfiles` — the skill links, the `CLAUDE.md` link and the
+`statusLine` command. If the repo lives somewhere else, use the real path in
+all of them rather than one.
 
 A symlink to a path that doesn't exist fails in a confusing way rather than an
 obvious one: a skill stays *listed* from a stale registry while `/<skill>`
-reports "Unknown skill". Check both links with:
+reports "Unknown skill". Check the links with:
 
 ```
-for l in ~/.claude/skills ~/.claude/CLAUDE.md; do
+for l in ~/.claude/CLAUDE.md ~/.claude/skills/*; do
+  [ -L "$l" ] || continue
   test -e "$l" && echo "ok: $l" || echo "dangling: $l -> $(readlink "$l")"
 done
 ```
 
 ## Adding a new skill later
 
-Add a new folder under `skills/`, commit, push, and `git pull` on the other
-machines — no re-symlinking needed.
+Add a new folder under `skills/`, commit and push. On each other machine,
+`git pull` and then link the new skill (rerunning the setup loop above is
+safe):
+
+```
+ln -sfn ~/ai_projects/claude-dotfiles/skills/<name> ~/.claude/skills/<name>
+```
 
 ## Per-project convention this depends on
 
