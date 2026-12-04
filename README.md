@@ -21,14 +21,13 @@ machine.
   patterns) across code, data, HTML, CSS and Markdown, written to
   `NOTES/project-review-YYYY-MM-DD.md` in the project. Report only. `scan.py`
   does the mechanical pass; Claude verifies and adds the judgment calls.
-- `mkdirs_from_ls.py` — recreates a directory tree from a saved `ls`
-  listing (best with `ls -lR > listing.txt`), skipping folders that already
-  exist. Creates folders only, never files. `--dry-run` to preview.
 - `scripts/mirror-tree.py` — copy a project folder layout to another
   machine. `list` (run on the source) prints every group folder and repo
   under `~/ai_projects`; `build tree.txt [--dry-run]` (run on the target)
-  makes the folders and clones each `cshirky/<name>` repo into place. Needs
-  `gh` and `python3`.
+  makes the folders and clones each `cshirky/<name>` repo into place. With
+  `--ls`, `build` instead reads a saved `ls -lR` listing and makes folders
+  only (add `--clone` to also clone the leaf folders). Never creates files.
+  Needs `python3`, plus `gh` for cloning.
 - `statusline.sh` — status line showing the current directory and git branch.
   Needs `python3`.
 
