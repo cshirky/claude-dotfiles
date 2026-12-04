@@ -21,6 +21,9 @@ machine.
   patterns) across code, data, HTML, CSS and Markdown, written to
   `NOTES/project-review-YYYY-MM-DD.md` in the project. Report only. `scan.py`
   does the mechanical pass; Claude verifies and adds the judgment calls.
+- `mkdirs_from_ls.py` — recreates a directory tree from a saved `ls`
+  listing (best with `ls -lR > listing.txt`), skipping folders that already
+  exist. Creates folders only, never files. `--dry-run` to preview.
 - `statusline.sh` — status line showing the current directory and git branch.
   Needs `python3`.
 
