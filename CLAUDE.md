@@ -62,3 +62,20 @@ the code, never left untracked or gitignored.
 If I say `pull` (or similar) in an empty folder that isn't a git repo, clone
 `cshirky/<folder-name>` from GitHub into that folder (`gh repo clone
 cshirky/<name> .`). Don't ask first. If no such repo exists, say so and ask.
+
+## New GitHub repos are public by default
+
+When creating a GitHub repo for me (`gh repo create` or similar), make it
+public unless I explicitly say it should be private. Don't ask first.
+
+Before any push, to a new repo or an existing one, check what's about to go
+up for keys and secrets: API keys, tokens, passwords, private keys,
+`.env` files, credentials JSON, keystores, connection strings with
+passwords. Check the committed history being pushed, not just the working
+tree. If you find any, stop and warn me before pushing, saying what the
+secret is and which file and commit it's in.
+
+```
+yes:  gh repo create cshirky/foo --public --source . --push
+no:   gh repo create cshirky/foo --private ...   (unless I asked for private)
+```
