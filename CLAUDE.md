@@ -57,6 +57,26 @@ the code, never left untracked or gitignored.
 - When committing or pushing, include new or changed files under `NOTES/`
   rather than leaving them as untracked leftovers.
 
+## Save the prompt that starts a project in NOTES/prompt.md
+
+When a session starts a new project (an empty folder, a fresh repo, or a
+request to build something that doesn't exist yet), save my opening request
+to `NOTES/prompt.md` without asking:
+
+```markdown
+# Original prompt
+
+The request that started this project, given to Claude Code (<model>):
+
+> <my request, verbatim, typos included>
+```
+
+- Quote it exactly; don't tidy or summarize it.
+- If `NOTES/prompt.md` already exists, leave it alone. Later requests are
+  not the original prompt.
+- Commit it with the project's first commit, and mention in the summary
+  that it was saved.
+
 ## `pull` in an empty folder means clone
 
 If I say `pull` (or similar) in an empty folder that isn't a git repo, clone
