@@ -2,6 +2,7 @@
 # per account and keyed by UUID. Machine state, not configuration — it lands
 # here only because ~/.claude/skills is a symlink into this repo.
 skills/synced/
+skills/.trash/
 
 # Python bytecode caches, generated whenever a script runs.
 __pycache__/

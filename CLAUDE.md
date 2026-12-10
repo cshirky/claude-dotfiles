@@ -99,3 +99,21 @@ secret is and which file and commit it's in.
 yes:  gh repo create cshirky/foo --public --source . --push
 no:   gh repo create cshirky/foo --private ...   (unless I asked for private)
 ```
+
+## Benchmark the first ten prompts of every session
+
+Each project's `NOTES/BENCHMARK.md` records the first ten user-typed prompts
+of a session, with per-turn start time, end time, duration and token use
+(input / output / cache-read). The data comes from the session transcript, so
+times and token counts are exact — never estimate them by hand.
+
+- Produce or refresh it by running `python3 -I
+  ~/ai_projects/claude-dotfiles/scripts/benchmark.py` (no arguments = current
+  session, cwd = project). It updates the `## Session <id>` section in place;
+  re-running never duplicates.
+- Run it after my tenth user prompt in a session, and mention in the summary
+  that `NOTES/BENCHMARK.md` was written. Fewer than ten prompts? Record what
+  exists and say how many.
+- `/benchmark` does the same on demand for the current session, or for a
+  session id / transcript path given as arguments (`commands/benchmark.md`).
+- Include `NOTES/BENCHMARK.md` in commits like other `NOTES/` files.
