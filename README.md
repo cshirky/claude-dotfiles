@@ -21,6 +21,10 @@ machine.
   patterns) across code, data, HTML, CSS and Markdown, written to
   `NOTES/project-review-YYYY-MM-DD.md` in the project. Report only. `scan.py`
   does the mechanical pass; Claude verifies and adds the judgment calls.
+- `commands/benchmark.md` — the `/benchmark` command, which runs
+  `scripts/benchmark.py` to record start time, duration and token use for the
+  first ten prompts of a session in the project's `NOTES/BENCHMARK.md`. Needs
+  `python3`.
 - `scripts/mirror-tree.py` — copy a project folder layout to another
   machine. `list` (run on the source) prints every group folder and repo
   under `~/ai_projects`; `build tree.txt [--dry-run]` (run on the target)
@@ -35,12 +39,19 @@ machine.
 
 ```
 git clone https://github.com/cshirky/claude-dotfiles.git ~/ai_projects/claude-dotfiles
-mkdir -p ~/.claude/skills
+mkdir -p ~/.claude/skills ~/.claude/commands
 for s in ~/ai_projects/claude-dotfiles/skills/*/; do
   ln -sfn "${s%/}" ~/.claude/skills/$(basename "$s")
 done
+for c in ~/ai_projects/claude-dotfiles/commands/*.md; do
+  ln -sfn "$c" ~/.claude/commands/$(basename "$c")
+done
 ln -sfn ~/ai_projects/claude-dotfiles/CLAUDE.md ~/.claude/CLAUDE.md
 ```
+
+If `~/.claude/CLAUDE.md` already exists as a regular file, the last command
+overwrites it, so first copy anything you want to keep into this repo's
+`CLAUDE.md`.
 
 Each skill is linked into `~/.claude/skills/` on its own, rather than replacing
 that folder with one symlink: Claude Code keeps its own synced skills in
@@ -58,7 +69,7 @@ sets it, and without it the status line simply doesn't appear.
 Restart Claude Code afterwards so it picks up the skills and status line.
 
 **Clone to the path these instructions expect.** Every path above hardcodes
-`~/ai_projects/claude-dotfiles` — the skill links, the `CLAUDE.md` link and the
+`~/ai_projects/claude-dotfiles` — the skill, command and `CLAUDE.md` links, and the
 `statusLine` command. If the repo lives somewhere else, use the real path in
 all of them rather than one.
 
@@ -67,7 +78,7 @@ obvious one: a skill stays *listed* from a stale registry while `/<skill>`
 reports "Unknown skill". Check the links with:
 
 ```
-for l in ~/.claude/CLAUDE.md ~/.claude/skills/*; do
+for l in ~/.claude/CLAUDE.md ~/.claude/skills/* ~/.claude/commands/*; do
   [ -L "$l" ] || continue
   test -e "$l" && echo "ok: $l" || echo "dangling: $l -> $(readlink "$l")"
 done

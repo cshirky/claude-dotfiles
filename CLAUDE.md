@@ -81,7 +81,13 @@ The request that started this project, given to Claude Code (<model>):
 
 If I say `pull` (or similar) in an empty folder that isn't a git repo, clone
 `cshirky/<folder-name>` from GitHub into that folder (`gh repo clone
-cshirky/<name> .`). Don't ask first. If no such repo exists, say so and ask.
+cshirky/<name> .`). Don't ask first. If no repo has that exact name, scan my
+GitHub repos and propose near matches for me to confirm before cloning.
+
+## Test cases for Wikipedia work
+
+Never use my own name (Clay Shirky) as a test case, example page, or sample
+URL for anything Wikipedia related. Pick another subject.
 
 ## New GitHub repos are public by default
 
